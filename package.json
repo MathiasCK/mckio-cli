@@ -1,0 +1,58 @@
+{
+	"name": "@mckio/cli",
+	"version": "0.0.0",
+	"description": "A small command-line companion. mckio env:pull writes a Doppler config to a local env file, atomically and with mode 0600.",
+	"author": "mathiasck",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MathiasCK/mckio-cli.git"
+	},
+	"homepage": "https://github.com/MathiasCK/mckio-cli#readme",
+	"bugs": {
+		"url": "https://github.com/MathiasCK/mckio-cli/issues"
+	},
+	"keywords": [
+		"cli",
+		"doppler",
+		"secrets",
+		"dotenv",
+		"env",
+		"environment-variables",
+		"typescript"
+	],
+	"type": "module",
+	"bin": {
+		"mckio": "./bin/mckio.js"
+	},
+	"exports": {
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"bin",
+		"dist",
+		"package.json",
+		"README.md"
+	],
+	"sideEffects": false,
+	"publishConfig": {
+		"access": "public"
+	},
+	"packageManager": "bun@1.2.16",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"build": "rm -rf dist && bun build ./src/cli.ts --outdir dist --target node --format esm",
+		"changeset": "changeset",
+		"deploy": "bun run scripts/release.ts",
+		"prepare": "bun run build"
+	},
+	"devDependencies": {
+		"@changesets/changelog-github": "^2.0.0",
+		"@changesets/cli": "^3.1.0",
+		"@types/node": "^22.10.2",
+		"typescript": "5.9.3"
+	}
+}
