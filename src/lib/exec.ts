@@ -14,15 +14,17 @@ type ExecOptions = {
 	interactive?: boolean;
 	/** Sent over stdin rather than argv, which `ps` exposes to every process. */
 	stdin?: string;
+	cwd?: string;
 };
 
 export const exec = (
 	command: string,
 	args: string[],
-	{ interactive = false, stdin }: ExecOptions = {},
+	{ interactive = false, stdin, cwd }: ExecOptions = {},
 ) =>
 	new Promise<ExecResult>((resolve) => {
 		const child = spawn(command, args, {
+			cwd,
 			stdio: interactive ? "inherit" : [stdin === undefined ? "ignore" : "pipe", "pipe", "pipe"],
 		});
 

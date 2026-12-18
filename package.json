@@ -1,7 +1,7 @@
 {
 	"name": "@mckio/cli",
 	"version": "0.1.0",
-	"description": "A small command-line companion. mckio env:pull writes a Doppler config to a local env file, atomically and with mode 0600.",
+	"description": "A small command-line companion. mckio new scaffolds a Turborepo monorepo, a Next.js app, a Cloudflare Worker or a shared package; mckio env:pull writes a Doppler config to a local env file, atomically and with mode 0600.",
 	"author": "mathiasck",
 	"license": "MIT",
 	"repository": {
@@ -14,6 +14,14 @@
 	},
 	"keywords": [
 		"cli",
+		"scaffold",
+		"generator",
+		"create-app",
+		"monorepo",
+		"turborepo",
+		"nextjs",
+		"cloudflare-workers",
+		"hono",
 		"doppler",
 		"secrets",
 		"dotenv",
@@ -52,6 +60,7 @@
 	"devDependencies": {
 		"@changesets/changelog-github": "^2.0.0",
 		"@changesets/cli": "^3.1.0",
+		"@clack/prompts": "^1.9.0",
 		"@types/node": "^22.10.2",
 		"typescript": "5.9.3"
 	}

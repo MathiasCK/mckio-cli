@@ -4,6 +4,7 @@ A small command-line companion 🛠️ — zero runtime dependencies 🪶.
 
 | Command | What it does |
 | --- | --- |
+| [`mckio new`](#-mckio-new) | Scaffold a monorepo, a Next.js app, a Worker or a shared package |
 | [`mckio env:pull`](#-mckio-envpull) | Pull a [Doppler](https://doppler.com) config into a local env file |
 
 ## 📥 Install
@@ -34,6 +35,70 @@ Requires **Node 20+** and the [Doppler CLI](https://docs.doppler.com/docs/instal
 ```bash
 brew install dopplerhq/cli/doppler
 ```
+
+---
+
+## 🧱 `mckio new`
+
+```bash
+mckio new [repo|next|worker|package] [name] [options]
+```
+
+Scaffolds a project on the house stack — Turborepo + Bun workspaces, Next.js App Router, Cloudflare Workers with Hono — and asks about everything that is a real decision. Run it bare and it asks what to make:
+
+```bash
+mckio new                     # pick a kind, then answer the questions
+mckio new repo my-thing       # Turborepo, apps/ + packages/
+mckio new next web            # Next.js App Router app
+mckio new worker ingest       # Cloudflare Worker, Hono by default
+mckio new package schemas     # shared raw-TypeScript package
+```
+
+### 🧭 It finds the repo you're already in
+
+Run `new next`, `new worker` or `new package` inside a workspace repo and it scaffolds **into** that repo: the app lands in `apps/`, the root `package.json` gets its shortcut script, `turbo.json` gets the `#build` and `#dev` entries with the right `env` arrays, and `biome.json` learns about Tailwind's CSS directives if the app uses them. Outside a repo, you get a standalone project instead. `--standalone` forces the latter.
+
+### ❓ What it asks
+
+| Kind | Questions |
+| --- | --- |
+| **repo** | Scope, package manager, workspace folder names, `~/*` or `@/*`, which workspaces to start with, Biome, CI, licence, READMEs, `git init`, install |
+| **next** | Site name, Tailwind v4 + shadcn/ui or plain CSS, the [`@mrpc/core`](https://npmjs.com/package/@mrpc/core) data layer, a session seam, client providers, locales, public or `noindex`, HTTPS in dev, Doppler project |
+| **worker** | Hono or a bare `fetch` handler, triggers (`fetch` / `scheduled` / `queue`), bindings (KV, D1, R2, Queue, Durable Object), `nodejs_compat`, secret names |
+| **package** | What's shared, zod or plain types |
+
+Every answer has a default, and `--yes` takes all of them without asking.
+
+### 📦 What you get
+
+Every generated app arrives wired to the house packages rather than a blank page:
+
+- **[`@mckio/utils`](https://npmjs.com/package/@mckio/utils)** — a working `tryCatch` call at the one fallible boundary in the app, and the data type derived with `AsyncReturnType<typeof getZen>` instead of hand-written. 🪢
+- **[`@mckio/next`](https://npmjs.com/package/@mckio/next)** — `createSeo()` in `lib/seo.ts`, plus `sitemap.ts` and `robots.ts` for a public site. 🔎
+- **[`@mrpc/core`](https://npmjs.com/package/@mrpc/core)**, if you say yes — `data/` with a router, the in-process caller, the HTTP client and the `#rpc` import condition that picks between them. 🔌
+- **zod + `@t3-oss/env-core`** — `lib/env.ts` is the only file that reads `process.env`, and its `.describe()` calls replace `.env.example`. 🔐
+
+Plus the parts that are not decisions: Biome, `~/*` imports, kebab-case filenames, thin `page.tsx` re-exports, the Unsuspended/Suspense/Skeleton triple, and an emoji-rich README per workspace.
+
+### ⚙️ Options
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `-y`, `--yes` | — | Take every default without asking |
+| `--pm=<name>` | `bun` | `bun`, `pnpm` or `npm` |
+| `--alias=<~\|@>` | `~` | Import alias for each workspace's `src/` |
+| `--dir=<path>` | `./<name>` | Write somewhere else |
+| `--standalone` | — | Ignore an enclosing monorepo |
+| `--no-install` | — | Skip the install step |
+| `--no-git` | — | Skip `git init` |
+| `--force` | — | Write into a directory that already has files |
+| `--help`, `-h` | — | Usage for this command |
+
+### 🧷 What it guarantees
+
+- **It never commits.** `git init`, yes; the first commit is yours. 🪪
+- **It lands green.** After the install it runs `biome check --write`, and for a Worker `wrangler types`, so `typecheck` and `lint` pass on the files you were just handed. ✅
+- **It won't clobber.** A target directory with files in it stops the run before anything is written, unless you pass `--force`. 🛑
 
 ---
 

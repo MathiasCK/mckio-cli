@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { envPullCommand } from "~/commands/env-pull";
+import { newCommand } from "~/commands/new";
 import type { Command } from "~/lib/command";
 import { renderCommandHelp, renderHelp } from "~/lib/command";
 import { die } from "~/lib/output";
@@ -13,7 +14,7 @@ const HELP_FLAGS = ["--help", "-h"];
 const HELP_COMMANDS = ["help", ...HELP_FLAGS];
 const VERSION_FLAGS = ["--version", "-v"];
 
-const commands: Command[] = [envPullCommand];
+const commands: Command[] = [newCommand, envPullCommand];
 
 /** Read at runtime so the printed version cannot drift from the manifest. */
 const readVersion = () => {
