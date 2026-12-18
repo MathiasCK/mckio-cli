@@ -1,6 +1,6 @@
 {
 	"name": "@mckio/cli",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "A small command-line companion. mckio new scaffolds a Turborepo monorepo, a Next.js app, a Cloudflare Worker or a shared package; mckio env:pull writes a Doppler config to a local env file, atomically and with mode 0600.",
 	"author": "mathiasck",
 	"license": "MIT",

@@ -1,6 +1,6 @@
 # @mckio/cli
 
-## 0.2.0
+## 0.2.1
 
 ### Minor Changes
 
@@ -10,6 +10,8 @@
   
   Everything with a sensible default is still asked: package manager, `~/*` or `@/*`, Tailwind v4 + shadcn/ui or plain CSS, the `@mrpc/core` data layer, client providers, locales, Worker triggers and bindings. `--yes` takes every default.
   
+  Published as 0.2.1 — 0.2.0 was left staged by an interrupted publish and never reached npm.
+
   Generated apps arrive wired to `@mckio/utils` (a real `tryCatch` boundary, data types derived with `AsyncReturnType`), `@mckio/next/seo`, and zod-checked env. After the install the scaffolder runs `biome check --write` — and `wrangler types` for a Worker — so `typecheck` and `lint` pass on the files you are handed. It never commits.
 
 ## 0.1.0
